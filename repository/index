@@ -1,0 +1,11 @@
+basename 1.0.0 packages/basename-1.0.0.tar
+cut 1.0.0 packages/cut-1.0.0.tar
+dirname 1.0.0 packages/dirname-1.0.0.tar
+grep 1.0.0 packages/grep-1.0.0.tar
+sed 1.0.0 packages/sed-1.0.0.tar
+seq 1.0.0 packages/seq-1.0.0.tar
+sort 1.0.0 packages/sort-1.0.0.tar
+tail 1.0.0 packages/tail-1.0.0.tar
+tee 1.0.0 packages/tee-1.0.0.tar
+tr 1.0.0 packages/tr-1.0.0.tar
+uniq 1.0.0 packages/uniq-1.0.0.tar
