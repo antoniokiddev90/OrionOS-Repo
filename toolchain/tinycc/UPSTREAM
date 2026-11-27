@@ -1,0 +1,14 @@
+TinyCC source: https://github.com/TinyCC/tinycc
+Branch: mob
+Commit: 772dc70df00f53461c526dddca42b63d1b7148c7
+Version: 0.9.28rc
+
+The upstream source is vendored without its Git metadata or test suite. No upstream source file was edited in place.
+
+The build script creates a Linux-hosted TinyCC compiler under build/tinycc/upstream/tcc and rebuilds an x86_64 OrionOS libtcc1.a under build/tinycc/orionos/lib/libtcc1.a. The runtime archive excludes host-only coverage, backtrace, and run-main objects. It includes a local abort trap and depends on the OrionOS libc memcpy symbol.
+
+License boundaries:
+- TinyCC upstream files are distributed under the licenses and notices contained in upstream/COPYING, upstream/RELICENSING, and their source files.
+- upstream/lib/libtcc1.c carries GPL-2.0-or-later with the upstream linking exception; see upstream/lib/libtcc1.c and LICENSES/COPYING.GPL2.
+- upstream/lib/atomic.S carries GPL-3.0-or-later with GCC Runtime Library Exception 3.1; see upstream/lib/atomic.S, LICENSES/COPYING.GPL3, and LICENSES/COPYING.RUNTIME.
+- The OrionOS-specific port/abort.c is licensed under LGPL-2.1-or-later, as reproduced in upstream/COPYING.

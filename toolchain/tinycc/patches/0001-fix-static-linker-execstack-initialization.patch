@@ -1,0 +1,12 @@
+--- a/tccelf.c
++++ b/tccelf.c
+@@ -2417,8 +2417,8 @@
+     Section *s;
+     addr_t addr, tmp, align, s_align, base;
+     ElfW(Phdr) *ph = NULL, *ph2;
+-    int i, f, n, phnum, phfill, execstack;
++    int i, f, n, phnum, phfill, execstack = 0;
+     int file_offset;
+ 
+     /* compute number of program headers */
+     phnum = sort_sections(s1, sec_order, d);

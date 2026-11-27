@@ -1,0 +1,61 @@
+--- a/tcc.h
++++ b/tcc.h
+@@ -1456,7 +1456,11 @@
+ ST_FUNC void check_vstack(void);
+ 
+ ST_INLN int is_float(int t);
++#ifdef TCC_TARGET_ORIONOS
++ST_FUNC int ieee_finite(long double d);
++#else
+ ST_FUNC int ieee_finite(double d);
++#endif
+ ST_FUNC int exact_log2p1(int i);
+ ST_FUNC void test_lvalue(void);
+ 
+--- a/tccgen.c
++++ b/tccgen.c
+@@ -318,12 +318,19 @@
+ /* we use our own 'finite' function to avoid potential problems with
+    non standard math libs */
+ /* XXX: endianness dependent */
++#ifdef TCC_TARGET_ORIONOS
++ST_FUNC int ieee_finite(long double d)
++{
++    return __builtin_isfinite(d);
++}
++#else
+ ST_FUNC int ieee_finite(double d)
+ {
+     int p[4];
+     memcpy(p, &d, sizeof(double));
+     return ((unsigned)((p[1] | 0x800fffff) + 1)) >> 31;
+ }
++#endif
+ 
+ ST_FUNC void test_lvalue(void)
+ {
+--- a/tccpp.c
++++ b/tccpp.c
+@@ -2420,14 +2420,22 @@
+             if (t == 'F') {
+                 ch = *p++;
+                 tok = TOK_CFLOAT;
++#ifdef TCC_TARGET_ORIONOS
++                tokc.f = (float)strtold(token_buf, NULL);
++#else
+                 tokc.f = strtof(token_buf, NULL);
++#endif
+             } else if (t == 'L') {
+                 ch = *p++;
+                 tok = TOK_CLDOUBLE;
+                 tokc.ld = strtold(token_buf, NULL);
+             } else {
+                 tok = TOK_CDOUBLE;
++#ifdef TCC_TARGET_ORIONOS
++                tokc.d = (double)strtold(token_buf, NULL);
++#else
+                 tokc.d = strtod(token_buf, NULL);
++#endif
+             }
+         }
+     } else {

@@ -7,5 +7,6 @@ seq 1.0.0 packages/seq-1.0.0.tar
 sort 1.0.0 packages/sort-1.0.0.tar
 tail 1.0.0 packages/tail-1.0.0.tar
 tee 1.0.0 packages/tee-1.0.0.tar
+tinycc 0.9.28 packages/tinycc-0.9.28.tar
 tr 1.0.0 packages/tr-1.0.0.tar
 uniq 1.0.0 packages/uniq-1.0.0.tar
