@@ -1,0 +1,5 @@
+[Desktop Entry]
+Type=Application
+Name=Terminal
+Exec=/bin/lvgl-terminal
+Categories=System;TerminalEmulator;

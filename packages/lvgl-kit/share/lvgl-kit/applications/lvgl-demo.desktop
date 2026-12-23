@@ -1,0 +1,4 @@
+[Desktop Entry]
+Type=Application
+Name=LVGL Demo
+Exec=/bin/lvgl-demo

@@ -1,0 +1,11 @@
+LVGL-Kit upstream provenance
+
+Project: https://github.com/lvgl/lvgl
+Release tag: v9.4.0
+Commit: c016f72d4c125098287be5e83c0f1abed4706ee5
+Release date: 2025-10-16
+License: MIT; see LICENSE-LVGL-MIT.txt
+
+The vendored source includes LVGL core, software rendering, fonts, input, layouts, themes, widgets, and the v9.4 XML runtime. The XML runtime's Expat dependency is included under its MIT license in LICENSE-EXPAT-MIT.txt. Other optional third-party libraries, TLSF implementation and headers, tests, and GPU/vendor backends are excluded. Built-in printf code retains its separate MIT notice in LICENSE-SPRINTF-MIT.txt. The upstream COPYRIGHTS.md is included as an audit reference.
+
+Downstream changes: the two TLSF includes in src/core/lv_global.h are guarded by LV_USE_STDLIB_MALLOC == LV_STDLIB_BUILTIN, the test-only include is guarded by LV_USE_TEST, and optional disabled-module includes in src/lv_init.c are guarded by their LV_USE_* settings. LVGL-Kit selects the custom OrionOS allocator and excludes the test suite and non-MIT optional modules.
